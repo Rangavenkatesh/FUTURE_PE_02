@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowCraft AI UGC Ad Studio | FUTURE_PE_02</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #131722;
+      --card-hover: #1a2030;
+      --border: #252d42;
+      --text: #f3f6fc;
+      --muted: #9aa6c1;
+      --accent: #ff5e7e;
+      --accent-2: #7c5cff;
+      --green: #2dd4bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+    header {
+      background: radial-gradient(circle at top right, rgba(124,92,255,0.22), transparent 45%),
+                  radial-gradient(circle at top left, rgba(255,94,126,0.18), transparent 45%),
+                  var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,94,126,0.14);
+      color: var(--accent);
+      border: 1px solid rgba(255,94,126,0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    header h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; letter-spacing: -0.5px; }
+    header p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .filter-btn.active { background: #26304a; color: #fff; border-color: var(--accent-2); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #3a476b; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--green); margin-bottom: 8px;
+    }
+    .hook-text { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .copy-btn {
+      align-self: flex-start; background: #1e2538; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-2); border-color: transparent; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 11px; text-align: left; vertical-align: top; }
+    th { background: #1a2133; color: #fff; }
+    td { color: #dbe2f3; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; background: #0e121c; border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 14px;
+    }
+    pre {
+      background: #0e121c; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; color: #dbe2f3;
+    }
+    .section-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Future Interns • Prompt Engineering Task 2 (2026)</div>
+    <h1>AI UGC Ad Content Studio</h1>
+    <p>Reusable performance-marketing prompt system &amp; shoot-ready ad pack built for <strong>GlowCraft Unisex Salon &amp; Studio</strong> (Madhapur, Hyderabad).</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('hooks', this)">30 UGC Hooks</button>
+      <button class="tab-btn" onclick="showTab('scripts', this)">3 Ad Scripts</button>
+      <button class="tab-btn" onclick="showTab('testing', this)">A/B Matrix &amp; Platforms</button>
+      <button class="tab-btn" onclick="showTab('builder', this)">Live Prompt Builder</button>
+    </div>
+
+    <!-- HOOKS TAB -->
+    <div id="hooks" class="panel active">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterHooks('All', this)">All (30)</button>
+        <button class="filter-btn" onclick="filterHooks('Problem', this)">Relatable Problem</button>
+        <button class="filter-btn" onclick="filterHooks('Curiosity', this)">Curiosity</button>
+        <button class="filter-btn" onclick="filterHooks('Contrarian', this)">Contrarian</button>
+        <button class="filter-btn" onclick="filterHooks('POV', this)">POV / Storytime</button>
+        <button class="filter-btn" onclick="filterHooks('Proof', this)">Social Proof</button>
+      </div>
+      <div id="hooks-grid" class="grid"></div>
+    </div>
+
+    <!-- SCRIPTS TAB -->
+    <div id="scripts" class="panel">
+      <div class="section-box">
+        <h3>Script 1: Hard Water Hair Repair (35s — Instagram Reels / Meta Ad)</h3>
+        <p class="meta">Hook #1 • Offer: Free 5-min consultation + Keratin / Repair Therapy (from ₹3,499)</p>
+        <table>
+          <thead><tr><th>Time</th><th>Visual / B-Roll</th><th>Spoken Script</th><th>On-Screen Caption</th></tr></thead>
+          <tbody>
+            <tr><td>0:00–0:03</td><td>Handheld selfie near mirror showing dry ends.</td><td>"Hyderabad hard water literally ruined my hair in three months."</td><td>Hard water ruined my hair 😩</td></tr>
+            <tr><td>0:03–0:10</td><td>Quick cuts: tangled comb, frizzy ponytail on commute.</td><td>"Dry, frizzy, breaking every time I combed it—and I was tired of salons pushing ₹5,000 packages I didn't need."</td><td>Dry, frizzy &amp; tired of upsells</td></tr>
+            <tr><td>0:10–0:20</td><td>Walking into GlowCraft Madhapur; scalp check B-roll.</td><td>"So I tried GlowCraft in Madhapur. My stylist actually checked my scalp first—zero pushy sales talk."</td><td>GlowCraft, Madhapur • Honest consult</td></tr>
+            <tr><td>0:20–0:28</td><td>Close-up of smooth hair drying; daylight smile.</td><td>"After the treatment, my hair actually feels soft again—not flat, not weighed down, just healthy."</td><td>Soft, not flat ✨</td></tr>
+            <tr><td>0:28–0:35</td><td>Selfie camera pointing down toward CTA.</td><td>"If you're near Madhapur or HITEC City, tap below to book a free consultation."</td><td>Book your slot in Madhapur 👇</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-box">
+        <h3>Script 2: Zero Upsell Myth-Bust (30s — Meta Feed Ad)</h3>
+        <p class="meta">Hook #13 • Offer: Precision Haircut &amp; Styling (from ₹499)</p>
+        <table>
+          <thead><tr><th>Time</th><th>Visual / B-Roll</th><th>Spoken Script</th><th>On-Screen Caption</th></tr></thead>
+          <tbody>
+            <tr><td>0:00–0:03</td><td>Holding up phone in car, shaking head at camera.</td><td>"Stop booking random keratin deals off Instagram ads."</td><td>Read before booking keratin</td></tr>
+            <tr><td>0:03–0:09</td><td>Talking casually to front camera.</td><td>"Half the time you walk in for a ₹499 trim and walk out with a ₹4,000 bill you didn't ask for."</td><td>Tired of hidden salon bills?</td></tr>
+            <tr><td>0:09–0:19</td><td>Clean salon interior, stylist quoting price upfront.</td><td>"At GlowCraft in Madhapur, they give you a quick 5-minute consult and quote the price before touching your hair."</td><td>Clear pricing before you sit</td></tr>
+            <tr><td>0:19–0:25</td><td>Mirror reveal with relaxed smile.</td><td>"Got the exact cut I wanted, zero awkward sales pitch, and kept my budget intact."</td><td>Exact cut. Zero pressure.</td></tr>
+            <tr><td>0:25–0:30</td><td>Selfie outside studio near Durgam Cheruvu road.</td><td>"Tap below to book a consultation at GlowCraft Madhapur this week."</td><td>Book your visit 👇</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-box">
+        <h3>Script 3: Express Men's Grooming (25s — YouTube Shorts)</h3>
+        <p class="meta">Hook #23 • Offer: Express Men's Grooming (from ₹399)</p>
+        <table>
+          <thead><tr><th>Time</th><th>Visual / B-Roll</th><th>Spoken Script</th><th>On-Screen Caption</th></tr></thead>
+          <tbody>
+            <tr><td>0:00–0:03</td><td>Checking watch walking into studio.</td><td>"Quick lunch-break grooming stop that actually finished on time."</td><td>₹399 express refresh</td></tr>
+            <tr><td>0:03–0:09</td><td>Sitting in chair, barber outlining beard cleanly.</td><td>"I thought a ₹399 express session meant a rushed clipper job—turned out completely opposite."</td><td>Thought it'd be rushed…</td></tr>
+            <tr><td>0:09–0:18</td><td>Sharp fade check, hot towel finish, mirror angle.</td><td>"Clean fade, crisp beard line, and back out the door before my next meeting."</td><td>Sharp fade. Back on time.</td></tr>
+            <tr><td>0:18–0:25</td><td>Casual outdoor selfie nodding at camera.</td><td>"Work around HITEC City or Madhapur? Check the pinned comment for GlowCraft's location."</td><td>Location in pinned comment 👇</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TESTING TAB -->
+    <div id="testing" class="panel">
+      <div class="section-box">
+        <h3>Agency A/B Testing Matrix</h3>
+        <table>
+          <thead><tr><th>Test Round</th><th>Variable</th><th>Variant A</th><th>Variant B</th><th>Variant C</th><th>Metric</th></tr></thead>
+          <tbody>
+            <tr><td>Round 1</td><td>3s Hook</td><td>Hard water pain (#1)</td><td>Zero upsell curiosity (#7)</td><td>Contrarian myth-bust (#13)</td><td>3-Sec Thumb-Stop Rate</td></tr>
+            <tr><td>Round 2</td><td>Mid-Video Proof</td><td>Scalp check B-roll</td><td>Before/After split</td><td>Clear price overlay</td><td>Hold Rate / Watch Time</td></tr>
+            <tr><td>Round 3</td><td>Closing CTA</td><td>"Save for the weekend"</td><td>"Tap Book Now (Free consult)"</td><td>"Madhapur slots open"</td><td>CTR &amp; Bookings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section-box">
+        <h3>Platform Tone Adaptation</h3>
+        <table>
+          <thead><tr><th>Dimension</th><th>Instagram Reels</th><th>Meta Paid Feed Ad</th><th>YouTube Shorts</th></tr></thead>
+          <tbody>
+            <tr><td>Ideal Length</td><td>25–35 seconds</td><td>20–30 seconds</td><td>18–25 seconds</td></tr>
+            <tr><td>Opening Tweak</td><td>Visual transition + relatable caption</td><td>Problem + Madhapur callout in 2s</td><td>Punchy one-liner, zero pause</td></tr>
+            <tr><td>Tone Shift</td><td>Warm peer recommendation</td><td>Direct-response, transparent pricing</td><td>Fast-paced, cuts every ~1.5s</td></tr>
+            <tr><td>Best CTA</td><td>"Save this for your next visit."</td><td>"Tap Book Now — slots open."</td><td>"Location in pinned comment."</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BUILDER TAB -->
+    <div id="builder" class="panel">
+      <div class="section-box">
+        <h3>Reusable UGC Ad Prompt Builder (For Any Brand)</h3>
+        <p class="meta" style="margin-bottom:14px;">Swap the fields below to generate a ready-to-run prompt for ChatGPT, Claude, or Gemini.</p>
+        <div class="form-grid">
+          <div><label>Brand / Product Name</label><input id="bName" value="GlowCraft Unisex Salon & Studio" oninput="buildPrompt()" /></div>
+          <div><label>City / Audience</label><input id="bLoc" value="Madhapur, Hyderabad (Young Professionals)" oninput="buildPrompt()" /></div>
+          <div><label>Core Pain Point</label><input id="bPain" value="Dry hair from hard water & pushy salon upsells" oninput="buildPrompt()" /></div>
+          <div><label>Core Offer</label><input id="bOffer" value="Free 5-min consult + treatments from ₹499" oninput="buildPrompt()" /></div>
+          <div>
+            <label>Target Platform</label>
+            <select id="bPlat" onchange="buildPrompt()">
+              <option>Instagram Reels (25–35s)</option>
+              <option>Meta Paid Feed Ad (20–30s)</option>
+              <option>YouTube Shorts (18–25s)</option>
+            </select>
+          </div>
+          <div>
+            <label>Prompt Type</label>
+            <select id="bType" onchange="buildPrompt()">
+              <option value="script">Full UGC Ad Script</option>
+              <option value="hooks">10 Scroll-Stopping Hooks</option>
+            </select>
+          </div>
+        </div>
+        <pre id="promptOutput"></pre>
+        <button class="copy-btn" style="margin-top:12px;" onclick="copyText(document.getElementById('promptOutput').innerText, this)">Copy Generated Prompt</button>
+      </div>
+    </div>
+
+    <footer>Built by Ranga Venkatesh • Repository: <strong>FUTURE_PE_02</strong></footer>
+  </div>
+
+  <script>
+    const hooksData = [
+      ["Problem", "Hyderabad hard water literally ruined my hair in three months.", "Hard water vs. my hair 😩"],
+      ["Problem", "Why do salons charge ₹4,000 and still ignore what you ask for?", "Honest salon rant"],
+      ["Problem", "Humidity near HITEC City turns my blowout into frizz by noon.", "Frizz struggle is real"],
+      ["Problem", "I stopped getting haircuts because every stylist took off too much.", "Trust issues with trims"],
+      ["Problem", "My scalp felt itchy even two days after washing it.", "Scalp reset needed"],
+      ["Problem", "Weekend plans ruined because I didn't trust a new salon.", "Almost skipped my plans"],
+      ["Curiosity", "Found the one salon in Madhapur that didn't upsell me once.", "Madhapur salon find 👀"],
+      ["Curiosity", "I asked for a subtle trim and actually got one. Shocking.", "Wait for the result…"],
+      ["Curiosity", "Here's what a free 5-minute scalp check actually tells you.", "Free scalp check?!"],
+      ["Curiosity", "I tried the ₹3,499 keratin therapy everyone around Madhapur mentions.", "Testing ₹3,499 keratin"],
+      ["Curiosity", "Nobody talks about how long a good hair wash should take.", "Honest salon review"],
+      ["Curiosity", "Three things I checked before booking a facial near Durgam Cheruvu.", "Before you book a facial"],
+      ["Contrarian", "Stop booking random keratin deals off Instagram ads.", "Read before booking keratin"],
+      ["Contrarian", "Expensive salons don't automatically mean healthy hair.", "My honest take"],
+      ["Contrarian", "You don't need a ₹5,000 package just to fix dry ends.", "Skip the upsells"],
+      ["Contrarian", "A haircut shouldn't take zero consultation and 10 minutes.", "What good salons do"],
+      ["Contrarian", "Men's grooming isn't just a quick clipper fade and done.", "Express grooming upgrade"],
+      ["Contrarian", "Shiny hair at the salon doesn't mean healthy hair next week.", "Wait 7 days to judge"],
+      ["POV", "POV: You finally find a stylist near HITEC City who listens.", "Found my go-to stylist"],
+      ["POV", "Me walking in stressed vs. walking out ready for the weekend.", "Before vs. After ✨"],
+      ["POV", "I walked in expecting a hard sell and got honest advice instead.", "Zero sales pressure"],
+      ["POV", "My first de-tan hydra-glow facial after weeks of Hyderabad sun.", "Post-sun skin rescue"],
+      ["POV", "Quick lunch-break grooming stop that actually finished on time.", "₹399 express refresh"],
+      ["POV", "I told my stylist 'fix it without losing length'—watch what happened.", "No length lost!"],
+      ["Proof", "My coworkers asked twice where I got my hair spa done.", "Worth every rupee"],
+      ["Proof", "First salon visit where I didn't regret looking in the mirror.", "10/10 hair reset"],
+      ["Proof", "My hair still feels soft even after three washes at home.", "Results that last"],
+      ["Proof", "Booked a ₹499 haircut and walked out feeling brand new.", "₹499 well spent"],
+      ["Proof", "Even my barber friend noticed the blend on this fade.", "Cleanest fade in Madhapur"],
+      ["Proof", "Came for a trim, stayed because nobody rushed my appointment.", "My new regular spot"]
+    ];
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderHooks(filter = 'All') {
+      const grid = document.getElementById('hooks-grid');
+      const items = filter === 'All' ? hooksData : hooksData.filter(h => h[0] === filter);
+      grid.innerHTML = items.map(([cat, text, cap], idx) => `
+        <div class="card">
+          <div>
+            <div class="tag">${cat}</div>
+            <div class="hook-text">"${text}"</div>
+            <div class="meta">On-screen text: ${cap}</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('${text.replace(/'/g, "\\'")}', this)">Copy Hook</button>
+        </div>
+      `).join('');
+    }
+
+    function filterHooks(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHooks(cat);
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.innerText;
+      btn.innerText = 'Copied!';
+      setTimeout(() => btn.innerText = old, 1200);
+    }
+
+    function buildPrompt() {
+      const n = document.getElementById('bName').value;
+      const l = document.getElementById('bLoc').value;
+      const p = document.getElementById('bPain').value;
+      const o = document.getElementById('bOffer').value;
+      const pl = document.getElementById('bPlat').value;
+      const t = document.getElementById('bType').value;
+
+      const out = t === 'script'
+        ? `Role: You are a UGC scriptwriter for a paid-social performance marketing agency.\n\nTask: Write a shoot-ready UGC ad script for ${pl} using:\nHook (0–3s) → Problem (3–10s) → Solution (10–22s) → Proof (22–30s) → CTA (30–35s).\n\nInputs:\n- Brand: ${n}\n- Audience / Location: ${l}\n- Core Pain Point: ${p}\n- Offer: ${o}\n\nConstraints: Sound like a real customer speaking on a front camera. Zero salesy ad-speak. Output a Markdown table (Timestamp | Visual / B-Roll | Spoken Script | On-Screen Caption) plus 2 A/B test CTAs.`
+        : `Role: You are a senior performance creative strategist for ${pl}.\n\nTask: Generate 10 scroll-stopping 3-second UGC hooks for:\n- Brand: ${n}\n- Audience / Location: ${l}\n- Pain Point: ${p}\n- Offer: ${o}\n\nProvide 2 hooks each for Problem, Curiosity, Contrarian, POV, and Social Proof. Keep every hook under 12 spoken words with zero ad-speak.`;
+      document.getElementById('promptOutput').innerText = out;
+    }
+
+    renderHooks();
+    buildPrompt();
+  </script>
+</body>
+</html>
